@@ -1,0 +1,61 @@
+# PyTorch Primer
+
+A collection of small, self-contained PyTorch scripts for learning tensors, automatic differentiation, `nn.Module`, and basic training loops locally.
+
+## Prerequisites
+
+- Python 3.12+
+- [uv](https://docs.astral.sh/uv/)
+
+The examples use PyTorch CPU wheels and need no API key, GPU, external service, or downloaded dataset.
+
+## Installation
+
+```bash
+uv sync
+```
+
+## Curriculum
+
+Run each lesson from the repository root with `uv run examples/<file>`.
+
+| File | Topic |
+| --- | --- |
+| `examples/01_tensors.py` | Create tensors; inspect shape and dtype; reduce values with `sum` and `mean`. |
+| `examples/02_tensor_operations.py` | Broadcasting, matrix multiplication, and reductions along dimensions. |
+| `examples/03_autograd.py` | Compute derivatives with `requires_grad` and `backward`. |
+| `examples/04_modules.py` | Build and run a small `nn.Sequential` neural network. |
+| `examples/05_linear_regression.py` | Fit `y = 2x + 1` using `nn.Linear`, MSE, and SGD. |
+| `examples/06_classification.py` | Train a two-class linear classifier with logits and cross-entropy. |
+
+For example:
+
+```bash
+uv run examples/05_linear_regression.py
+```
+
+Expected tail output:
+
+```text
+weight=2.000 bias=1.000 loss=0.000000
+OK: linear regression
+```
+
+## Verification
+
+Run the complete example smoke suite:
+
+```bash
+uv run pytest -q
+```
+
+Check style:
+
+```bash
+uv run ruff check .
+uv run ruff format --check .
+```
+
+## Next topics
+
+The initial curriculum intentionally stays local and deterministic. Likely follow-ups include datasets/DataLoaders, validation splits, model checkpointing, device placement (CPU/MPS/CUDA), convolutional networks, and transformer training/inference.
