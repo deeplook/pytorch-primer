@@ -56,6 +56,17 @@ uv run ruff check .
 uv run ruff format --check .
 ```
 
+## Development
+
+```bash
+make help       # list available targets
+make install    # create the locked uv environment
+make run        # run one lesson (override EXAMPLE=examples/05_linear_regression.py)
+make test       # run the complete smoke suite
+make lint       # run Ruff checks
+make check-all  # format, lint, type-check, and test
+```
+
 ## Next topics
 
 The initial curriculum intentionally stays local and deterministic. Likely follow-ups include datasets/DataLoaders, validation splits, model checkpointing, device placement (CPU/MPS/CUDA), convolutional networks, and transformer training/inference.
