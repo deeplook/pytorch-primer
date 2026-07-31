@@ -70,3 +70,10 @@ make check-all  # format, lint, type-check, and test
 ## Next topics
 
 The initial curriculum intentionally stays local and deterministic. Likely follow-ups include datasets/DataLoaders, validation splits, model checkpointing, device placement (CPU/MPS/CUDA), convolutional networks, and transformer training/inference.
+
+## Further reading
+
+- **Official documentation:** [PyTorch documentation](https://docs.pytorch.org/docs/stable/index.html)
+- **Guided learning:** [PyTorch Tutorials](https://docs.pytorch.org/tutorials/)
+- **API reference:** [`torch` API documentation](https://docs.pytorch.org/docs/stable/torch.html)
+- **Next step:** [PyTorch Data Loading tutorial](https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html)
