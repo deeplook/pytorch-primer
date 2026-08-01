@@ -2,7 +2,7 @@
 
 EXAMPLE ?= examples/01_tensors.py
 
-.PHONY: help install format lint test typecheck run check-all clean
+.PHONY: help install format lint test typecheck run check-all clean test-makefile
 
 help:  ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*##' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -11,7 +11,8 @@ install:  ## Create the locked environment and install all dependencies
 	uv sync --all-groups
 
 format:  ## Auto-format Python files
-	uv run ruff format examples tests
+	uv run ruff format .
+	uv run ruff check --fix .
 
 lint:  ## Run Ruff lint checks
 	uv run ruff check .
@@ -30,6 +31,9 @@ check-all:  ## Verify formatting, lint, types, and tests
 	uv run ruff check .
 	uv run mypy examples tests
 	uv run pytest -q
+
+test-makefile:  ## Execute every safe Makefile target for real
+	uv run python tools/check_make_targets.py
 
 clean:  ## Remove generated caches
 	rm -rf .pytest_cache .mypy_cache .ruff_cache
