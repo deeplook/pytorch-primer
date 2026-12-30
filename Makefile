@@ -17,8 +17,8 @@ format:  ## Auto-format Python files
 lint:  ## Run Ruff lint checks
 	uv run ruff check .
 
-test:  ## Run the complete example smoke suite
-	uv run pytest -q
+test: install  ## Install dependencies and run the complete example smoke suite
+	uv run python -m pytest -q
 
 typecheck:  ## Type-check examples and tests
 	uv run mypy examples tests
