@@ -2,7 +2,7 @@
 
 EXAMPLE ?= examples/01_tensors.py
 
-.PHONY: help install format lint test typecheck run check-all clean test-makefile
+.PHONY: help install format lint test live-test typecheck run check-all clean test-makefile
 
 help:  ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*##' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-14s %s\n", $$1, $$2}'
@@ -24,7 +24,10 @@ typecheck:  ## Type-check examples and tests
 	uv run mypy examples tests
 
 run:  ## Run one lesson (override with EXAMPLE=examples/05_linear_regression.py)
-	uv run $(EXAMPLE)
+	uv run $(EXAMPLE) $(ARGS)
+
+live-test:  ## Run opt-in network tests (downloads a small HF model)
+	PYTORCH_NETWORK_TESTS=1 uv run pytest -q -m network
 
 check-all:  ## Verify formatting, lint, types, and tests
 	uv run ruff format --check .

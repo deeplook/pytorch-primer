@@ -20,6 +20,14 @@ dev = [
     "ruff>=0.12.0",
     "mypy>=1.0",
 ]
+hf = [
+    "transformers>=4.48.0",
+]
+serving = [
+    "fastapi>=0.115.0",
+    "httpx>=0.28.0",
+    "uvicorn>=0.34.0",
+]
 
 [tool.ruff]
 line-length = 88
@@ -29,6 +37,10 @@ extend-select = ["I"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["examples"]
+markers = [
+    "network: requires downloading a real Hugging Face model (skipped by default)",
+]
 
 [tool.mypy]
 python_version = "3.12"
