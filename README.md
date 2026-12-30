@@ -7,7 +7,7 @@ A collection of small, self-contained PyTorch scripts for learning tensors, auto
 - Python 3.12+
 - [uv](https://docs.astral.sh/uv/)
 
-The examples use PyTorch CPU wheels and need no API key, GPU, external service, or downloaded dataset.
+The examples run on the CPU with the standard PyTorch wheels and need no API key, GPU, external service, or downloaded dataset.
 
 ## Installation
 
@@ -77,3 +77,7 @@ The initial curriculum intentionally stays local and deterministic. Likely follo
 - **Guided learning:** [PyTorch Tutorials](https://docs.pytorch.org/tutorials/)
 - **API reference:** [`torch` API documentation](https://docs.pytorch.org/docs/stable/torch.html)
 - **Next step:** [PyTorch Data Loading tutorial](https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html)
+
+## License
+
+MIT. See [LICENSE](LICENSE).
