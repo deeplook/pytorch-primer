@@ -49,7 +49,9 @@ def get_batch(
     device: torch.device | str = "cpu",
 ) -> tuple[Tensor, Tensor]:
     """Sample a batch of (input, next-token target) sequences."""
-    max_start = len(data) - block_size - 1
+    max_start = len(data) - block_size
+    if max_start <= 0:
+        raise ValueError("data must contain at least block_size + 1 tokens")
     offsets = torch.randint(0, max_start, (batch_size,), generator=generator)
     x = torch.stack([data[i : i + block_size] for i in offsets])
     y = torch.stack([data[i + 1 : i + block_size + 1] for i in offsets])
