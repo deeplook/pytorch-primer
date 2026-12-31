@@ -65,7 +65,8 @@ def create_app(steps: int = 80) -> FastAPI:
             temperature=req.temperature,
             generator=torch.Generator().manual_seed(7),
         )
-        text = tokenizer.decode(out[0].tolist()).replace("\n", " ")
+        continuation = tokenizer.decode(out[0, len(ids) :].tolist())
+        text = req.prompt + continuation.replace("\n", " ")
         return GenerateResponse(prompt=req.prompt, generated=text)
 
     return app
