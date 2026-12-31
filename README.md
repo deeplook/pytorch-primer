@@ -62,7 +62,7 @@ Run each lesson from the repository root with `uv run examples/<file>`. Shared c
 
 | File | Topic |
 | --- | --- |
-| `examples/20_checkpoints.py` | Save and reload model, optimizer, and config state dicts to resume training cleanly. |
+| `examples/20_checkpoints.py` | Save and reload model, optimizer, config, and sampler RNG state to resume training cleanly. |
 | `examples/21_compile_and_export.py` | Benchmark `torch.compile` speed-up and capture a static ATen graph with `torch.export`. |
 | `examples/22_serving_fastapi.py` | Wrap TinyGPT in a FastAPI `/generate` endpoint and test it offline with `TestClient`. |
 

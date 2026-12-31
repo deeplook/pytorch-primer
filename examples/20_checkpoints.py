@@ -1,4 +1,4 @@
-"""20 — Save and load checkpoints (model + optimizer + config) to resume training."""
+"""20 — Save model, optimizer, config, and sampler RNG state to resume training."""
 
 from __future__ import annotations
 
@@ -46,7 +46,6 @@ def main() -> None:
     gen = torch.Generator().manual_seed(42)
 
     mid_loss = train_steps(model, optimizer, train_data, steps=10, gen=gen)
-    gen_state = gen.get_state()
 
     with TemporaryDirectory() as tmpdir:
         ckpt_path = Path(tmpdir) / "tiny_gpt_step10.pt"
@@ -56,6 +55,7 @@ def main() -> None:
                 "config": asdict(config),
                 "model_state_dict": model.state_dict(),
                 "optimizer_state_dict": optimizer.state_dict(),
+                "sampler_rng_state": gen.get_state(),
             },
             ckpt_path,
         )
@@ -73,12 +73,15 @@ def main() -> None:
         resumed_opt.load_state_dict(payload["optimizer_state_dict"])
 
         resumed_gen = torch.Generator()
-        resumed_gen.set_state(gen_state)
+        resumed_gen.set_state(payload["sampler_rng_state"])
         resumed_loss = train_steps(
             resumed_model, resumed_opt, train_data, steps=10, gen=resumed_gen
         )
 
-    max_diff = (model.lm_head.weight - resumed_model.lm_head.weight).abs().max().item()
+    max_diff = max(
+        (weight - resumed_model.state_dict()[name]).abs().max().item()
+        for name, weight in model.state_dict().items()
+    )
     print(f"checkpoint_bytes={ckpt_bytes:,} step10_loss={mid_loss:.4f}")
     print(
         f"continued_loss={cont_loss:.4f} resumed_loss={resumed_loss:.4f} "
