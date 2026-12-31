@@ -73,7 +73,7 @@ def create_app(steps: int = 80) -> FastAPI:
 
 def main() -> None:
     # Exercise the API in-process with TestClient (no server socket needed).
-    # For a live server: uv run uvicorn examples.22_serving_fastapi:create_app --factory
+    # For a live server: uv run uvicorn --app-dir examples 22_serving_fastapi:create_app --factory
     client = TestClient(create_app())
     health = client.get("/health")
     assert health.status_code == 200 and health.json()["status"] == "ok"

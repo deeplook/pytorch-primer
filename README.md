@@ -81,7 +81,7 @@ uv run examples/11_real_model.py --real
 To run lesson 22 as a live local HTTP server:
 
 ```bash
-uv run uvicorn examples.22_serving_fastapi:create_app --factory
+uv run uvicorn --app-dir examples 22_serving_fastapi:create_app --factory
 ```
 
 ## Bundled dataset notice
