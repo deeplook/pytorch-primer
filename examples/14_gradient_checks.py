@@ -9,11 +9,12 @@ from torch.nn import functional as F
 
 
 def scaled_attention(q: Tensor, k: Tensor, v: Tensor) -> Tensor:
+    """Compute non-causal scaled dot-product attention over the penultimate dimension."""
     scores = (q @ k.transpose(-2, -1)) / math.sqrt(q.shape[-1])
     return F.softmax(scores, dim=-1) @ v
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     # 1. Finite-difference gradient check requires float64 for numerical precision.
     torch.manual_seed(0)
     q = torch.randn(2, 3, 4, dtype=torch.float64, requires_grad=True)

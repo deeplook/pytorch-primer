@@ -6,6 +6,7 @@ from torch import Tensor
 
 
 def run_tiny_steps(seed: int, data_seed: int, steps: int = 5) -> tuple[float, Tensor]:
+    """Seed model and batch sampling separately; return final loss and detached head weights."""
     torch.manual_seed(seed)
     tokenizer, train_data, _ = load_corpus()
     config = TinyGPTConfig(
@@ -31,7 +32,7 @@ def run_tiny_steps(seed: int, data_seed: int, steps: int = 5) -> tuple[float, Te
     return last_loss, model.lm_head.weight.detach().clone()
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     torch.use_deterministic_algorithms(True)
     try:
         loss_a, weights_a = run_tiny_steps(seed=42, data_seed=99)

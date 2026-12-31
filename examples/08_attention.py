@@ -15,7 +15,7 @@ def manual_attention(q: Tensor, k: Tensor, v: Tensor) -> tuple[Tensor, Tensor]:
     return weights @ v, weights
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     torch.manual_seed(0)
     batch, seq_len, d_k = 2, 5, 8
     q = torch.randn(batch, seq_len, d_k)

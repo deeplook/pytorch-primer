@@ -14,11 +14,11 @@ from torch.nn import functional as F
 class BigramLM(nn.Module):
     """Baseline that predicts the next character from the current character only."""
 
-    def __init__(self, vocab_size: int) -> None:
+    def __init__(self, vocab_size: int) -> None:  # noqa: D107 -- routine entry point or override
         super().__init__()
         self.table = nn.Embedding(vocab_size, vocab_size)
 
-    def forward(
+    def forward(  # noqa: D102 -- routine entry point or override
         self, idx: Tensor, targets: Tensor | None = None
     ) -> tuple[Tensor, Tensor | None]:
         logits: Tensor = self.table(idx)
@@ -31,7 +31,7 @@ class BigramLM(nn.Module):
 class ContextMLPLM(nn.Module):
     """Fixed-window MLP predicting the next character from the previous window."""
 
-    def __init__(
+    def __init__(  # noqa: D107 -- routine entry point or override
         self, vocab_size: int, window: int = 4, emb_dim: int = 16, hidden: int = 64
     ) -> None:
         super().__init__()
@@ -43,7 +43,7 @@ class ContextMLPLM(nn.Module):
             nn.Linear(hidden, vocab_size),
         )
 
-    def forward(
+    def forward(  # noqa: D102 -- routine entry point or override
         self, idx: Tensor, targets: Tensor | None = None
     ) -> tuple[Tensor, Tensor | None]:
         batch, seq_len = idx.shape
@@ -166,7 +166,7 @@ def run_comparison(steps: int = 600) -> dict[str, float]:
     }
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     default_steps = int(os.environ.get("TINY_GPT_STEPS", "600"))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--steps", type=int, default=default_steps)

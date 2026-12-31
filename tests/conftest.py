@@ -14,6 +14,7 @@ if str(EXAMPLES_DIR) not in sys.path:
 
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+    """Skip download-dependent tests unless the network-test environment flag is enabled."""
     if os.environ.get("PYTORCH_NETWORK_TESTS") == "1":
         return
     skip = pytest.mark.skip(reason="network test; enable with make live-test")

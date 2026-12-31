@@ -23,9 +23,11 @@ class CharTokenizer:
         self._itos = {i: ch for i, ch in enumerate(self.chars)}
 
     def encode(self, text: str) -> list[int]:
+        """Map known characters to token IDs, silently skipping out-of-vocabulary characters."""
         return [self._stoi[ch] for ch in text if ch in self._stoi]
 
     def decode(self, ids: list[int]) -> str:
+        """Map token IDs back to text; unknown IDs raise KeyError."""
         return "".join(self._itos[i] for i in ids)
 
 
@@ -164,6 +166,7 @@ class TinyGPT(nn.Module):
         temperature: float = 0.8,
         generator: torch.Generator | None = None,
     ) -> Tensor:
+        """Sample token IDs after a (batch, sequence) prompt; return prompt plus continuation."""
         self.eval()
         for _ in range(max_new_tokens):
             idx_cond = idx[:, -self.config.block_size :]

@@ -49,6 +49,7 @@ def load_hf_gpt2(real: bool, model_id: str) -> tuple[nn.Module, str]:
 
 
 def inspect_mapping(real: bool = False, model_id: str = "sshleifer/tiny-gpt2") -> int:
+    """Print and validate TinyGPT-to-Hugging-Face parameter mappings; return the match count."""
     tiny = TinyGPT(TinyGPTConfig(vocab_size=74))
     tiny_params = dict(tiny.named_parameters())
 
@@ -71,7 +72,7 @@ def inspect_mapping(real: bool = False, model_id: str = "sshleifer/tiny-gpt2") -
     return matched
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--real",

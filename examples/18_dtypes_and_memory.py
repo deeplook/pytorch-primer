@@ -5,10 +5,11 @@ from _common import TinyGPT, TinyGPTConfig
 
 
 def param_bytes(model: torch.nn.Module) -> int:
+    """Count parameter storage in bytes, excluding buffers and optimizer state."""
     return sum(p.numel() * p.element_size() for p in model.parameters())
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     torch.manual_seed(0)
     config = TinyGPTConfig(
         vocab_size=74, block_size=64, n_embd=128, n_head=4, n_layer=2

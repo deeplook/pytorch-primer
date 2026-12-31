@@ -9,6 +9,7 @@ from torch import nn
 
 
 def select_qengine() -> str:
+    """Select an available CPU quantization backend globally or raise RuntimeError."""
     engines = torch.backends.quantized.supported_engines
     for preferred in ("qnnpack", "fbgemm"):
         if preferred in engines:
@@ -18,12 +19,13 @@ def select_qengine() -> str:
 
 
 def serialized_size(model: nn.Module) -> int:
+    """Return the byte size of an in-memory serialized model state dictionary."""
     buffer = io.BytesIO()
     torch.save(model.state_dict(), buffer)
     return buffer.tell()
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     engine = select_qengine()
     torch.manual_seed(0)
     tokenizer, _, val_data = load_corpus()

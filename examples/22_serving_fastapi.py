@@ -11,12 +11,16 @@ from torch import Tensor
 
 
 class GenerateRequest(BaseModel):
+    """Validate a nonempty prompt, bounded token count, and positive sampling temperature."""
+
     prompt: str = Field(default="Once upon a time", min_length=1)
     max_new_tokens: int = Field(default=40, ge=1, le=200)
     temperature: float = Field(default=0.8, gt=0.0, le=2.0)
 
 
 class GenerateResponse(BaseModel):
+    """Return the original prompt and generated text including that prompt."""
+
     prompt: str
     generated: str
 
@@ -48,15 +52,18 @@ def build_demo_model(steps: int = 80) -> tuple[TinyGPT, CharTokenizer]:
 
 
 def create_app(steps: int = 80) -> FastAPI:
+    """Train an in-memory demo model and return its health and generation API."""
     model, tokenizer = build_demo_model(steps=steps)
     app = FastAPI(title="TinyGPT Primer Service")
 
     @app.get("/health")
     def health() -> dict[str, object]:
+        """Return service readiness and the trained tokenizer vocabulary size."""
         return {"status": "ok", "vocab_size": tokenizer.vocab_size}
 
     @app.post("/generate", response_model=GenerateResponse)
     def generate(req: GenerateRequest) -> GenerateResponse:
+        """Append a seeded continuation while preserving the original prompt verbatim."""
         ids = tokenizer.encode(req.prompt) or [0]
         idx = torch.tensor([ids], dtype=torch.long)
         out = model.generate(
@@ -72,7 +79,7 @@ def create_app(steps: int = 80) -> FastAPI:
     return app
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     # Exercise the API in-process with TestClient (no server socket needed).
     # For a live server: uv run uvicorn --app-dir examples 22_serving_fastapi:create_app --factory
     client = TestClient(create_app())

@@ -12,17 +12,18 @@ from torch import Tensor, nn
 class LogitsOnly(nn.Module):
     """Thin wrapper returning a single Tensor so export/compile see a clean signature."""
 
-    def __init__(self, model: TinyGPT) -> None:
+    def __init__(self, model: TinyGPT) -> None:  # noqa: D107 -- routine entry point or override
         super().__init__()
         self.model = model
 
-    def forward(self, idx: Tensor) -> Tensor:
+    def forward(self, idx: Tensor) -> Tensor:  # noqa: D102 -- routine entry point or override
         logits: Tensor
         logits, _ = self.model(idx)
         return logits
 
 
 def time_forward(fn: nn.Module, idx: Tensor, runs: int = 20) -> float:
+    """Return total wall-clock seconds for repeated forward calls with gradients disabled."""
     with torch.no_grad():
         t0 = time.perf_counter()
         for _ in range(runs):
@@ -30,7 +31,7 @@ def time_forward(fn: nn.Module, idx: Tensor, runs: int = 20) -> float:
         return time.perf_counter() - t0
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     torch.manual_seed(0)
     config = TinyGPTConfig(vocab_size=74, block_size=32, n_embd=64, n_head=4, n_layer=2)
     eager = LogitsOnly(TinyGPT(config)).eval()

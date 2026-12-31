@@ -3,7 +3,7 @@
 import torch
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     values = torch.tensor([2.0, -3.0], requires_grad=True)
     loss = (values**2).sum()
     loss.backward()  # type: ignore[no-untyped-call]

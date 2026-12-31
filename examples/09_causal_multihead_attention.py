@@ -32,7 +32,7 @@ def manual_causal_mha(
     return projected, weights
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     torch.manual_seed(0)
     batch, seq_len, channels, n_head = 2, 6, 16, 4
     head_dim = channels // n_head

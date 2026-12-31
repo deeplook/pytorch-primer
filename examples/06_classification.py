@@ -4,7 +4,7 @@ import torch
 from torch import nn
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     torch.manual_seed(0)
     inputs = torch.tensor([[-2.0, -1.0], [-1.0, -2.0], [1.0, 2.0], [2.0, 1.0]])
     labels = torch.tensor([0, 0, 1, 1])

@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def targets_for_check() -> list[str]:
+    """List safe public Makefile targets exercised by the maintenance runner."""
     return [
         "help",
         "install",
@@ -21,7 +22,7 @@ def targets_for_check() -> list[str]:
     ]
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     for target in targets_for_check():
         print(f"\n== make {target} ==", flush=True)
         subprocess.run(["make", target], cwd=ROOT, check=True)

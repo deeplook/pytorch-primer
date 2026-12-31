@@ -6,6 +6,7 @@ from torch import Tensor
 
 
 def make_toy_gpt(vocab_size: int = 32, block_size: int = 16) -> TinyGPT:
+    """Reset the global seed and construct a small deterministic GPT for property checks."""
     torch.manual_seed(0)
     return TinyGPT(
         TinyGPTConfig(
@@ -19,6 +20,7 @@ def make_toy_gpt(vocab_size: int = 32, block_size: int = 16) -> TinyGPT:
 
 
 def check_output_contract(model: TinyGPT) -> None:
+    """Assert that logits have batch/sequence/vocabulary axes and loss is finite."""
     idx = torch.randint(0, model.config.vocab_size, (3, 10))
     targets = torch.randint(0, model.config.vocab_size, (3, 10))
     logits, loss = model(idx, targets)
@@ -27,6 +29,7 @@ def check_output_contract(model: TinyGPT) -> None:
 
 
 def check_one_step_decreases_loss(model: TinyGPT) -> float:
+    """Update model weights once and return the asserted reduction in training loss."""
     torch.manual_seed(1)
     idx = torch.randint(0, model.config.vocab_size, (4, 12))
     targets = torch.randint(0, model.config.vocab_size, (4, 12))
@@ -43,6 +46,7 @@ def check_one_step_decreases_loss(model: TinyGPT) -> float:
 
 
 def check_causality_and_batch_independence(model: TinyGPT) -> None:
+    """Assert future-token and other-batch edits leave earlier logits unchanged."""
     model.eval()
     torch.manual_seed(2)
     idx = torch.randint(0, model.config.vocab_size, (2, 10))
@@ -62,7 +66,7 @@ def check_causality_and_batch_independence(model: TinyGPT) -> None:
         assert torch.allclose(base[0], after_batch[0], atol=1e-5)
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     model = make_toy_gpt()
     check_output_contract(model)
     check_causality_and_batch_independence(model)

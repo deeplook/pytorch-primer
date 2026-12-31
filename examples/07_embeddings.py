@@ -5,7 +5,7 @@ from torch import nn
 from torch.nn import functional as F
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     torch.manual_seed(0)
     vocab = ["king", "queen", "prince", "frog", "forest"]
     embedding = nn.Embedding(num_embeddings=len(vocab), embedding_dim=4)

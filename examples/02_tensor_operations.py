@@ -3,7 +3,7 @@
 import torch
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     features = torch.tensor([[1.0, 2.0], [3.0, 4.0]])
     offset = torch.tensor([10.0, 20.0])
     weights = torch.tensor([[1.0, 0.0], [0.0, 2.0]])

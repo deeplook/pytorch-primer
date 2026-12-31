@@ -5,7 +5,7 @@ from torch import nn
 from torch.nn import functional as F
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     # Bug 1: silent broadcasting bug — (4, 1) - (4,) becomes (4, 4) instead of (4,).
     preds = torch.tensor([[1.0], [2.0], [3.0], [4.0]])
     targets = torch.tensor([1.0, 2.0, 3.0, 4.0])

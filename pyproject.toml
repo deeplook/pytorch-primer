@@ -42,7 +42,12 @@ serving = [
 line-length = 88
 
 [tool.ruff.lint]
-extend-select = ["I"]
+# Check docstring coverage without enforcing a particular prose style.
+extend-select = ["I", "D100", "D101", "D102", "D103", "D104", "D105", "D106", "D107"]
+
+[tool.ruff.lint.per-file-ignores]
+# Descriptive test names suffice; retain D100 for test module documentation.
+"tests/*.py" = ["D101", "D102", "D103", "D105", "D107"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

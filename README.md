@@ -118,10 +118,16 @@ make install    # create the locked uv environment
 make run        # run one lesson (override EXAMPLE=examples/10_tiny_gpt.py)
 make test       # run the complete offline smoke suite
 make live-test  # run opt-in network tests
-make lint       # run Ruff checks
+make lint       # run Ruff checks, including docstring coverage
 make typecheck  # run strict mypy checks
 make check-all  # format, lint, type-check, and test
 ```
+
+Handwritten Python modules document their purpose, and public APIs document
+behavior and non-obvious contracts such as tensor shapes and preprocessing.
+Ruff checks docstring coverage; descriptive tests and explicitly marked routine
+entry points or framework methods are exempt.
+
 
 ## Further reading
 

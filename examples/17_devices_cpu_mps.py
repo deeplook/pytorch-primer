@@ -50,7 +50,7 @@ def benchmark_device(device_name: str, steps: int = 15) -> tuple[float, float]:
     return time.perf_counter() - t0, last_loss
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     cpu_sec, cpu_loss = benchmark_device("cpu")
     print(f"cpu_time={cpu_sec:.3f}s cpu_loss={cpu_loss:.3f}")
     assert cpu_sec > 0 and cpu_loss > 0

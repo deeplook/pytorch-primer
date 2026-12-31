@@ -18,6 +18,7 @@ def train_steps(
     steps: int,
     gen: torch.Generator,
 ) -> float:
+    """Update model and optimizer using the supplied sampler RNG; return the final loss."""
     model.train()
     last_loss = 0.0
     for _ in range(steps):
@@ -31,7 +32,7 @@ def train_steps(
     return last_loss
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     torch.manual_seed(0)
     tokenizer, train_data, _ = load_corpus()
     config = TinyGPTConfig(

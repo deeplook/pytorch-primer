@@ -5,7 +5,7 @@ from _common import TinyGPT, TinyGPTConfig, get_batch, load_corpus
 from torch import Tensor
 
 
-def main() -> None:
+def main() -> None:  # noqa: D103 -- routine entry point or override
     torch.manual_seed(0)
     tokenizer, train_data, _ = load_corpus()
     config = TinyGPTConfig(

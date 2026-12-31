@@ -1,3 +1,5 @@
+"""Verify the maintenance runner covers the safe public Makefile targets."""
+
 import importlib.util
 from pathlib import Path
 
