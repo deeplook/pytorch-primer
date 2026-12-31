@@ -14,6 +14,15 @@ dependencies = [
 [tool.uv]
 package = false
 
+# Linux CI uses CPU-only PyTorch; macOS and other platforms use default PyPI wheels.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
 [dependency-groups]
 dev = [
     "pytest>=9.0.0",
